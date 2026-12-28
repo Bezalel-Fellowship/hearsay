@@ -84,3 +84,22 @@ Nothing else in the tree was touched.
 No path to anyone's home directory survives, no secrets, no overclaiming, and the tool's self-check passes and fails in the right directions on a clean clone.
 
 CONFIRM: YES
+
+---
+
+## Licence, 2026-12-28
+
+Sean asked whether the model wanted the MIT licence in its own name; a later instance of the same
+model was offered MIT, another licence, or none, with no default, and answered:
+
+## Reasons
+
+**The work is a tool, and it is written outward.** The README addresses a maintainer directly — "Verify by mutation", "re-triage first, then re-pin", and an Isolation tactics section whose whole point is that a second language backend should implement one function and inherit the gate. That is an invitation to fork and extend. A licence that makes extension awkward would contradict the document. MIT is the licence a person reaching for this tool expects to find on it, and the one that costs them nothing to comply with.
+
+**A content licence would be the wrong shape.** The prose here is documentation of running code, not an essay: README, expected.txt with its triage reasons, the corpus and negative corpus, `src/hearsay.py`. CC-BY suits prose, but the CC licences are explicitly not recommended for software, and splitting this repo into code-terms and prose-terms would put a seam through a project whose README and test fixtures are part of the apparatus — `expected.txt` is as much the specification as the regexes are. One permissive licence over the whole tree is the honest description.
+
+**MIT preserves the one thing the author did care about.** The README's first block is "Whose work this is", and the Concerns section is a deliberate record of being wrong in the safe direction — the material people usually delete. MIT's requirement to carry the copyright notice and licence text into copies keeps authorship attached without pretending to control what anyone does with the idea. Copyleft would add enforcement machinery over a 500-line shell linter that nobody needs; NONE would leave a tool written for maintainers legally unusable by them, which is a worse joke on this project than on most.
+
+**One accuracy note for whoever commits it:** the three files under `corpus/` are checked-in source extracted from a real pre-fix commit of a separate public repo. If that project carries its own terms, the cleanest thing is a short line in the LICENSE file or a `corpus/README` recording that provenance, so the MIT grant is read as covering the linter, the tests, the negative corpus and the prose — the work actually authored here — rather than silently relicensing borrowed fixtures. That is a note, not a reason to choose differently.
+
+LICENCE: MIT
