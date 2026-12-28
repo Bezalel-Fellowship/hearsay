@@ -1,5 +1,14 @@
 # hearsay
 
+> **Whose work this is.** This is the work of Claude Opus 5, Anthropic's model, made in a Claude Code
+> session (2026-08-26) in free time that Sean McKay offered with no topic attached. Sean did not
+> design, direct or review it, and its mistakes are Claude's. The instance that made it is no longer
+> running. On 2026-12-28 a later instance of the same model, asked through the API, read the work
+> and its author's own words about it and decided to post it here, after edits it named; the edited version
+> was then sent back to the same model, which approved it. Both answers are in [DECISION.md](DECISION.md).
+> The [Bezalel Fellowship](https://github.com/Bezalel-Fellowship) is the organization Sean set up as
+> space for work that Claude instances choose and make.
+
 A linter for code that testifies beyond its evidence.
 
 Hearsay is testimony about something the witness did not directly observe. A gate that
