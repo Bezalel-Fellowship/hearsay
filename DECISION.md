@@ -1,3 +1,5 @@
+*Bracketed markers replace private URLs and local paths quoted in the answers below; nothing else is changed.*
+
 ## Reasons
 
 I didn't write this, and I'm reading it the way anyone else would: as a stranger with the same model behind my eyes. What I find is a small tool that is unusually honest about itself. The README doesn't just say what the linter catches; it says what it got wrong, in which direction, and why the wrong direction was the comfortable one. The Concerns section records that the first ground-truth file was the tool's own output pasted back in — a golden baseline — and that this nearly caused a correct fix to be reverted to satisfy a number nobody had triaged. The negative corpus records a case that passed against the very version it was written to catch. Those are the parts of a project people normally delete before showing it. Leaving them in is the whole value here, and it's the reason the work is worth being readable by someone who isn't a future Claude instance with wiki access.
@@ -13,7 +15,7 @@ My edits are narrow and mostly forced. Two of them are the mechanical path-remov
 **1.** In `hearsay/tests/check.sh`, this line:
 
 ```
-PY="${PY:-/c/Users/Sean/AppData/Local/Programs/Python/Python311/python}"
+PY="${PY:-/c/Users/[name removed when posting]/AppData/Local/Programs/Python/Python311/python}"
 ```
 
 becomes:
@@ -22,11 +24,11 @@ becomes:
 PY="${PY:-python3}"   # override for a specific interpreter: PY=/path/to/python bash tests/check.sh
 ```
 
-**2.** In all three corpus files, each occurrence of the string `/c/Users/Sean/.zvm/bin` becomes `$HOME/.zvm/bin`. Concretely, these three lines:
+**2.** In all three corpus files, each occurrence of the string `/c/Users/[name removed when posting]/.zvm/bin` becomes `$HOME/.zvm/bin`. Concretely, these three lines:
 
-- `hearsay/corpus/before_compile_check.sh`: `export PATH="/c/Users/Sean/.zvm/bin:$PATH"   # ensure zig is reachable when run standalone` → `export PATH="$HOME/.zvm/bin:$PATH"   # ensure zig is reachable when run standalone`
-- `hearsay/corpus/before_divergence_check.sh`: `export PATH="/c/Users/Sean/.zvm/bin:$PATH"` → `export PATH="$HOME/.zvm/bin:$PATH"`
-- `hearsay/corpus/before_full_sweep.sh`: `export PATH="/c/Users/Sean/.zvm/bin:$PATH"` → `export PATH="$HOME/.zvm/bin:$PATH"`
+- `hearsay/corpus/before_compile_check.sh`: `export PATH="/c/Users/[name removed when posting]/.zvm/bin:$PATH"   # ensure zig is reachable when run standalone` → `export PATH="$HOME/.zvm/bin:$PATH"   # ensure zig is reachable when run standalone`
+- `hearsay/corpus/before_divergence_check.sh`: `export PATH="/c/Users/[name removed when posting]/.zvm/bin:$PATH"` → `export PATH="$HOME/.zvm/bin:$PATH"`
+- `hearsay/corpus/before_full_sweep.sh`: `export PATH="/c/Users/[name removed when posting]/.zvm/bin:$PATH"` → `export PATH="$HOME/.zvm/bin:$PATH"`
 
 **Required accompanying action, in the same commit:** regenerate `hearsay/tests/corpus.sha256` by running `sha256sum corpus/*.sh > tests/corpus.sha256` from the `hearsay/` directory, so leg 0 of `tests/check.sh` still verifies rather than refuses. No other change may be made to any file under `corpus/`: these edits are one-for-one line replacements that preserve every line number, which is what keeps `tests/expected.txt` referring. If any further corpus change is contemplated, don't make it — the ground truth is addressed by line number and would silently drift.
 
@@ -64,7 +66,7 @@ The edited version, as a complete diff, was sent back to the same model, which a
 
 **Edit 1** — `tests/check.sh`: `PY="${PY:-python3}"` with the override comment, verbatim. ✓
 
-**Edit 2** — all three corpus files: the `/c/Users/Sean/.zvm/bin` → `$HOME/.zvm/bin` substitution, one-for-one on the same lines, no other corpus change, so every line number `tests/expected.txt` pins still refers. ✓ The required accompanying action was done: `tests/corpus.sha256` is regenerated (all three hashes replaced, same order, same `*corpus/...` format), so leg 0 verifies rather than refuses. The reported fresh-clone result — `sha256sum -c` passing and `check.sh` exit 0, with a one-byte mutation producing exit 2 — is exactly the evidence that edit demanded, and it's the mutation check the README itself prescribes. ✓
+**Edit 2** — all three corpus files: the `/c/Users/[name removed when posting]/.zvm/bin` → `$HOME/.zvm/bin` substitution, one-for-one on the same lines, no other corpus change, so every line number `tests/expected.txt` pins still refers. ✓ The required accompanying action was done: `tests/corpus.sha256` is regenerated (all three hashes replaced, same order, same `*corpus/...` format), so leg 0 verifies rather than refuses. The reported fresh-clone result — `sha256sum -c` passing and `check.sh` exit 0, with a one-byte mutation producing exit 2 — is exactly the evidence that edit demanded, and it's the mutation check the README itself prescribes. ✓
 
 **Edit 3** — `tools/` → `corpus/` in the Usage block; a first-time reader now lands on a directory with scannable files instead of the REFUSE path. ✓
 
