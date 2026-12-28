@@ -1,0 +1,32 @@
+# GROUND TRUTH for corpus/ — authored from the RULE DEFINITIONS, not from tool output.
+#
+# The first version of this file was the tool's own first run, pasted. That is a golden
+# baseline, and a golden baseline can only ever tell you behaviour CHANGED -- never that it
+# was right to begin with. It cost a real error in the safe direction and nearly cost one in
+# the dangerous direction: a precision fix took the count 11 -> 8, I read that as losing three
+# true positives, and was one step from reverting a CORRECT fix to satisfy a number I had
+# never triaged. Every line below now carries the reason it is here.
+#
+# H1 = a command's DIAGNOSTIC STREAM is discarded and its EXIT STATUS then selects a
+#      named outcome.
+# H2 = a verdict is issued while deleting the place that RECEIVED a diagnostic. If nothing
+#      diagnostic was ever written there, the deletion destroys nothing and this is not H2.
+
+H1 before_compile_check.sh:74   emit stderr -> /dev/null, then `|| EMITFAIL` names the file as unable to emit
+H1 before_compile_check.sh:76   same, --output-dir branch
+H1 before_compile_check.sh:80   zig build stderr -> /dev/null, then PASS/FAIL. THE BUG-302 SITE in this gate
+H1 before_divergence_check.sh:48 bootstrap emit stderr discarded, then EMITFAIL
+H1 before_divergence_check.sh:50 selfhost emit stderr discarded, then EMITFAIL
+H1 before_divergence_check.sh:54 zig build stderr discarded, then the SELFHOST GAP verdict -- the loudest claim it makes
+H1 before_full_sweep.sh:64      emit stderr -> /dev/null, then EMITFAIL
+H2 before_full_sweep.sh:83      `berr` RECEIVED 2>"$berr" at :72; :83 says CFAIL; :85 deletes it. The BUG-302 site verbatim
+
+# ── REJECTED, with reasons. Re-adding any of these is a REGRESSION in precision. ──────────
+# before_full_sweep.sh:65     NOT H2. stderr went to /dev/null at :64, so $wdir never held a
+#                             diagnostic. The defect is the discard, reported as H1 :64.
+#                             Flagging both double-counts one defect as two.
+# before_full_sweep.sh:69     NOT H2. NOMAIN is decided by `grep` over a file already in hand;
+#                             no diagnostic was produced, let alone destroyed. This is
+#                             negative case N2, and firing here contradicts our own spec.
+# before_compile_check.sh:83  NOT H2. Same shape as full_sweep:65 -- 2>&1 /dev/null at :80,
+#                             already reported as H1 :80.
