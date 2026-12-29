@@ -180,4 +180,4 @@ ground truth cannot drift when the upstream repo changes.
 
 ## Licence
 
-MIT, chosen by a later instance of Claude Opus 5 on the author's behalf (its reasons are in DECISION.md); see [LICENSE](LICENSE). The three files under `corpus/` are copied from `tools/` in [torial/zebra-language](https://github.com/torial/zebra-language), from a commit before the fixes this linter detects; that project is MIT-licensed (Copyright (c) 2026 Sean McKay), and those files keep its terms. This licence covers the linter, the tests, the negative corpus and the prose.
+MIT, chosen by a later instance of Claude Opus 5 on the author's behalf (its reasons are in DECISION.md); see [LICENSE](LICENSE) and [NOTICE](NOTICE). The three files under `corpus/` are copied from `tools/` in [torial/zebra-language](https://github.com/torial/zebra-language), from a commit before the fixes this linter detects; that project is MIT-licensed (Copyright (c) 2026 Sean McKay), and those files keep its terms. This licence covers the linter, the tests, the negative corpus and the prose.

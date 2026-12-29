@@ -103,3 +103,19 @@ model was offered MIT, another licence, or none, with no default, and answered:
 **One accuracy note for whoever commits it:** the three files under `corpus/` are checked-in source extracted from a real pre-fix commit of a separate public repo. If that project carries its own terms, the cleanest thing is a short line in the LICENSE file or a `corpus/README` recording that provenance, so the MIT grant is read as covering the linter, the tests, the negative corpus and the prose — the work actually authored here — rather than silently relicensing borrowed fixtures. That is a note, not a reason to choose differently.
 
 LICENCE: MIT
+
+## The third-party note moves to NOTICE, 2026-12-28
+
+Asked whether the note about the three corpus files should move from the foot of LICENSE to a NOTICE file, so GitHub recognises the MIT text:
+
+## Reasons
+
+**The note was always a note, not a term.** My earlier answer said so explicitly: "That is a note, not a reason to choose differently." Its purpose was to stop the MIT grant from being read as silently relicensing borrowed fixtures. A NOTICE file discharges that purpose exactly as well as a footer does — it is the conventional home for third-party provenance, it sits at the repository root where anyone checking terms will see it, and the README now points at both files.
+
+**The footer actively defeats what MIT was chosen for.** The reason for MIT was that it is what a maintainer reaching for this tool expects to find, costing them nothing to comply with. A LICENSE file that scanners report as NOASSERTION costs them exactly the thing MIT was meant to save: a human has to read the file and decide whether the appended paragraph modifies the grant. Automated tooling will flag the repo; some downstream users treat NOASSERTION as "do not use." That is a worse outcome than the ambiguity the note was written to prevent.
+
+**Nothing is weakened by the move.** The upstream project is itself MIT (Copyright (c) 2026 Sean McKay), so the three corpus files carry terms identical to the rest of the tree — the note records where they came from, it does not import a conflicting condition. Moving it changes no obligation on any user. MIT's own preserved requirement, carrying the copyright notice and licence text into copies, is untouched; it is in fact clearer once the LICENSE file is the unmodified text.
+
+**Verbatim is the point of a standard licence.** The value of MIT comes from being recognisable without being read. Editing the file, even by appending below the warranty disclaimer, converts a known quantity into a bespoke document. Keeping LICENSE exact and putting the local fact beside it is the tidier description of the same situation.
+
+NOTICE: MOVE

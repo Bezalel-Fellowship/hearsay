@@ -1,0 +1,3 @@
+Third-party files: corpus/before_compile_check.sh, corpus/before_divergence_check.sh and
+corpus/before_full_sweep.sh are copied from torial/zebra-language (MIT, Copyright (c) 2026
+Sean McKay) and keep that project's terms.
